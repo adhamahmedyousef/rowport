@@ -1,0 +1,11 @@
+__pycache__/
+node_modules/
+tests/*.xlsx
+!tests/orders.xlsx
+tests/store.html
+tests/probe.cjs
+preview/*
+!preview/demo.png
+!preview/Store-orders.xlsx
+!preview/Rowport-0.2.0.zip
+studio/

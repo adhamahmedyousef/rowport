@@ -1,0 +1,3 @@
+const sharp=require('sharp');
+const mark='<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" fill="#214ed6" rx="32"/><path fill="white" d="M26 30h76v15H26zM26 56h55v15H26zM26 82h31v15H26z"/><path fill="#a5f3db" d="M91 61l23 23-23 23V92H71V76h20Z"/></svg>';
+for(const n of [16,32,48,128])sharp(Buffer.from(mark)).resize(n,n).png().toFile('extension/assets/mark-'+n+'.png');

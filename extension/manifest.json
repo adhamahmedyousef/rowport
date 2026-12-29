@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Rowport · Web Tables to Excel",
+  "version": "0.2.0",
+  "description": "Collect tables and links across pages. Pick columns, remove duplicates and export a local Excel workbook.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_title": "Extract tables with Rowport"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icons": {
+    "16": "assets/mark-16.png",
+    "32": "assets/mark-32.png",
+    "48": "assets/mark-48.png",
+    "128": "assets/mark-128.png"
+  }
+}
