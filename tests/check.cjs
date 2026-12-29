@@ -30,8 +30,8 @@ function demo(data){
  for(const s of data.sources)if(s.links)for(const row of s.rows)row[1]=row[1].replace(/^http:\/\/127.0.0.1:\d+/,'https://store.example');
  const base=f=>fs.readFileSync('extension/assets/'+f).toString('base64');
  const css=read('extension/desk.css').replace('assets/dm-sans.woff2','data:font/woff2;base64,'+base('dm-sans.woff2'));
- const html=read('extension/desk.html').replace('<link rel="stylesheet" href="pages.css">',()=>'<style>'+read('extension/pages.css')+'</style>').replaceAll('assets/mark-48.png','data:image/png;base64,'+base('mark-48.png')).replace('<link rel="stylesheet" href="desk.css">',()=>'<style>'+css+'</style>').replace(/<script defer.*?<\/script>/g,'').replace('</body>',()=>'<script>window.ROWPORT_DEMO='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+read('extension/excel.js')+'\n'+read('extension/desk.js')+'\n'+read('extension/pages.js')+'</script></body>');
- fs.writeFileSync('preview/index.html',html);
+ const html=read('extension/desk.html').replace('<link rel="stylesheet" href="pages.css">',()=>'<style>'+read('extension/pages.css')+'</style>').replaceAll('assets/mark-48.png','data:image/png;base64,'+base('mark-48.png')).replace('<link rel="stylesheet" href="desk.css">',()=>'<style>'+css+'</style>').replace(/<script defer.*?<\/script>/g,'').replace('</body>',()=>'<script>window.ROWPORT_DEMO='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n'+read('extension/excel.js')+'\n'+read('extension/desk.js')+'</script><script>'+read('extension/pages.js')+'</script></body>');
+ fs.writeFileSync('preview/index.html',html);fs.mkdirSync('docs',{recursive:true});fs.writeFileSync('docs/index.html',html);
 }
 const sites=[
  ['https://www.scrapethissite.com/pages/forms/', 'hockey',75],
@@ -90,7 +90,7 @@ async function main(){
  console.log('capture',await tab.locator('body').innerText().then(s=>s.slice(0,200)));
  const data=await tab.evaluate(async()=>{let k=location.hash.slice(1);return (await chrome.storage.session.get(k))[k]});
  assert.deepEqual(data.sources.map(s=>s.rows.length),[29,2,29]);demo(data);
- await tab.evaluate(()=>document.fonts.ready);
+ assert(await tab.isHidden('#message'));await tab.evaluate(()=>document.fonts.ready);
  await tab.screenshot({path:'preview/overview.png'});
  await download(tab,'preview/Store-orders.xlsx');
  await tab.bringToFront();
@@ -134,7 +134,7 @@ async function main(){
  }
  const local=await ctx.newPage();
  await local.goto(require('url').pathToFileURL(path.resolve('preview/index.html')).href);
- await local.waitForSelector('tbody tr');
+ await local.waitForSelector('tbody tr');assert(await local.isHidden('#message'),'Demo must open without warnings');
  await local.evaluate(()=>document.fonts.ready);
  await local.click('#gather');await local.waitForFunction(()=>document.querySelector('#pagingTitle').innerText==='3 pages collected');
  for(const label of ['SKUs','Created'])await local.getByRole('checkbox',{name:label,exact:true}).uncheck();
